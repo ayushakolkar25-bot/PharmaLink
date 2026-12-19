@@ -21,7 +21,7 @@ import NetworkPersonCard, {
 
 import DiscoverPeople from './Components/DiscoverPeople'
 import MyConnections from './Components/MyConnections'
-//import ConnectionInvitations from './Components/ConnectionInvitations'
+import ConnectionInvitations from './Components/ConnectionInvitations'
 
 import './MyNetwork.css'
 
@@ -143,21 +143,21 @@ function MyNetwork() {
   // DERIVED USER LISTS
   // =========================================
 
- // const receivedUsers = useMemo(
-  //  () =>
-   //   sampleUsers.filter((user) =>
-    //    receivedRequests.includes(user.id),
-  //    ),
-  //  [receivedRequests],
- // )
+  const receivedUsers = useMemo(
+    () =>
+      sampleUsers.filter((user) =>
+        receivedRequests.includes(user.id),
+      ),
+    [receivedRequests],
+  )
 
- // const sentUsers = useMemo(
-   // () =>
-    //  sampleUsers.filter((user) =>
-    //    sentRequests.includes(user.id),
-    //  ),
-  //  [sentRequests],
- // )
+  const sentUsers = useMemo(
+    () =>
+      sampleUsers.filter((user) =>
+        sentRequests.includes(user.id),
+      ),
+    [sentRequests],
+  )
 
   const connectionUsers = useMemo(
     () =>
@@ -479,7 +479,7 @@ function MyNetwork() {
               />
             )}
 
-            {/* Invitations 
+            {/* Invitations */}
 
             {activeTab === 'Invitations' && (
               <ConnectionInvitations
@@ -490,7 +490,7 @@ function MyNetwork() {
                 onCancel={cancelConnectionRequest}
                 onViewProfile={viewProfile}
               />
-            )}*/}
+            )}
 
             {/* Following */}
 

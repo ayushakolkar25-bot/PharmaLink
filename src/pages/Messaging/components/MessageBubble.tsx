@@ -48,7 +48,7 @@ function MessageBubble({
   const isImage =
     message.attachment_type?.startsWith('image/')
 
-  const isDocument = Boolean(message.attachment_url) && !isImage
+  //const isDocument = Boolean(message.attachment_url) && !isImage
 
   const handleDelete = () => {
     setShowActions(false)
