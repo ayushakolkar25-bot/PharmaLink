@@ -143,21 +143,21 @@ function MyNetwork() {
   // DERIVED USER LISTS
   // =========================================
 
-  const receivedUsers = useMemo(
-    () =>
-      sampleUsers.filter((user) =>
-        receivedRequests.includes(user.id),
-      ),
-    [receivedRequests],
-  )
+ // const receivedUsers = useMemo(
+  //  () =>
+   //   sampleUsers.filter((user) =>
+    //    receivedRequests.includes(user.id),
+  //    ),
+  //  [receivedRequests],
+ // )
 
-  const sentUsers = useMemo(
-    () =>
-      sampleUsers.filter((user) =>
-        sentRequests.includes(user.id),
-      ),
-    [sentRequests],
-  )
+ // const sentUsers = useMemo(
+   // () =>
+    //  sampleUsers.filter((user) =>
+    //    sentRequests.includes(user.id),
+    //  ),
+  //  [sentRequests],
+ // )
 
   const connectionUsers = useMemo(
     () =>

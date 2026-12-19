@@ -1544,7 +1544,7 @@ function FeedPostCard({
   comments,
   commentOpen,
   commentText,
-  shareMessage, 
+  //shareMessage, 
   shareMenuOpen,
   onLike,
   onSave,

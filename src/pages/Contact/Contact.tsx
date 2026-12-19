@@ -3,24 +3,24 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Mail,
+  //Mail,
   MessageCircle,
   ShieldCheck,
   Accessibility,
-  BriefcaseBusiness,
+  //BriefcaseBusiness,
   CircleHelp,
   CheckCircle2,
   Clock,
   ChevronDown,
   Send,
   FileText,
-  LockKeyhole,
+  //LockKeyhole,
   Headphones,
 } from "lucide-react";
 
-const GREEN = "#007653";
-const NAVY = "#172b39";
-const BLUE = "#0876b5";
+//const GREEN = "#007653";
+//const NAVY = "#172b39";
+//const BLUE = "#0876b5";
 
 const inquiryOptions = [
   "General inquiry",

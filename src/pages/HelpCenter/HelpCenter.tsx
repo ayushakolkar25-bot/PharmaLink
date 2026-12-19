@@ -16,12 +16,12 @@ import {
   ArrowRight,
   CircleHelp,
   X,
-  FileText,
+  //FileText,
   Mail,
 } from "lucide-react";
 
-const BLUE = "#0876b5";
-const NAVY = "#172b39";
+//const BLUE = "#0876b5";
+//const NAVY = "#172b39";
 
 type Article = {
   title: string;
