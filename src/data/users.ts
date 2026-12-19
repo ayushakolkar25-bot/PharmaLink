@@ -17,7 +17,7 @@ export interface Experience {
   current: boolean
   description: string
 }
-
+  ``
 export interface Education {
   id: string
   institution: string

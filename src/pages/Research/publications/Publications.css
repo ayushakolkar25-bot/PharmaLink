@@ -1,0 +1,580 @@
+
+/* =========================================
+   PUBLICATIONS PAGE
+========================================= */
+
+.publications-page {
+  min-height: 100vh;
+  background: #f7f9f8;
+  color: #26332e;
+}
+
+.publications-main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+.publications-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.publications-left {
+  min-width: 0;
+}
+
+.publications-content {
+  min-width: 0;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.publications-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 30px;
+  margin-bottom: 20px;
+  border: 1px solid #e6ece8;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.publications-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #006241;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.publications-heading h1 {
+  margin: 0 0 9px;
+  color: #1d3025;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.publications-heading p {
+  max-width: 580px;
+  margin: 0;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.publications-heading-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid #dcece2;
+  border-radius: 12px;
+  background: #edf6f0;
+  color: #006241;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.publications-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.publications-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 19px 20px;
+  border: 1px solid #e6ece8;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.publications-stat span {
+  color: #7b8981;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.publications-stat strong {
+  color: #244533;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+/* =========================================
+   SEARCH AND FILTERS
+========================================= */
+
+.publications-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 15px;
+  margin-bottom: 23px;
+  border: 1px solid #e6ece8;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.publications-search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 180px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e2e9e4;
+  border-radius: 7px;
+  background: #fafcfb;
+  color: #849188;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.publications-search:focus-within {
+  border-color: #006241;
+  box-shadow: 0 0 0 3px rgba(0, 98, 65, 0.08);
+}
+
+.publications-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #34463b;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.publications-search input::placeholder {
+  color: #a0aaa3;
+}
+
+.publications-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid #e2e9e4;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #748178;
+}
+
+.publications-filter svg {
+  flex-shrink: 0;
+}
+
+.publications-filter select,
+.publications-year-filter {
+  max-width: 180px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #526158;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.publications-year-filter {
+  width: 115px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #e2e9e4;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+/* =========================================
+   RESULTS HEADING
+========================================= */
+
+.publications-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.publications-results-heading h2 {
+  margin: 0 0 5px;
+  color: #26392e;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.publications-results-heading span {
+  color: #849088;
+  font-size: 12px;
+}
+
+/* =========================================
+   PUBLICATION LIST
+========================================= */
+
+.publications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.publication-card {
+  padding: 23px 25px;
+  border: 1px solid #e5ebe7;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 55, 40, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.publication-card:hover {
+  border-color: #cbded1;
+  box-shadow: 0 5px 17px rgba(24, 55, 40, 0.055);
+}
+
+.publication-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.publication-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #edf6f0;
+  color: #006241;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.publication-save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #e4eae5;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #829087;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publication-save-button:hover {
+  border-color: #b8d7c4;
+  background: #f2f8f4;
+  color: #006241;
+}
+
+.publication-save-button.saved {
+  border-color: #c6dfcf;
+  background: #edf6f0;
+  color: #006241;
+}
+
+.publication-card h3 {
+  margin: 0 0 11px;
+  color: #24372c;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.publication-abstract {
+  margin: 0 0 16px;
+  color: #69776f;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.publication-journal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #4e6759;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.publication-journal svg {
+  flex-shrink: 0;
+  color: #82978a;
+}
+
+.publication-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  margin-bottom: 16px;
+}
+
+.publication-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #859189;
+  font-size: 12px;
+}
+
+.publication-meta svg {
+  flex-shrink: 0;
+}
+
+.publication-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.publication-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid #e5ece7;
+  border-radius: 5px;
+  background: #f7faf8;
+  color: #64796b;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* =========================================
+   CARD FOOTER
+========================================= */
+
+.publication-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ee;
+}
+
+.publication-source {
+  color: #929d96;
+  font-size: 11px;
+}
+
+.publication-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #d4e5da;
+  border-radius: 6px;
+  background: #f2f8f4;
+  color: #006241;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.publication-view-button:hover {
+  border-color: #006241;
+  background: #e8f3ec;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.publications-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 290px;
+  padding: 35px 20px;
+  border: 1px dashed #d8e3db;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.publications-empty > svg {
+  margin-bottom: 14px;
+  color: #91a99a;
+}
+
+.publications-empty h3 {
+  margin: 0 0 8px;
+  color: #304438;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.publications-empty p {
+  max-width: 350px;
+  margin: 0 0 18px;
+  color: #849088;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.publications-empty button {
+  min-height: 38px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 6px;
+  background: #006241;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.publications-empty button:hover {
+  background: #004d33;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+  .publications-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .publications-heading {
+    padding: 24px;
+  }
+
+  .publications-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .publications-search {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  .publications-main {
+    padding: 22px 18px 45px;
+  }
+
+  .publications-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .publications-left {
+    display: none;
+  }
+
+  .publications-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .publications-search {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .publications-main {
+    padding: 17px 13px 35px;
+  }
+
+  .publications-heading {
+    padding: 20px;
+  }
+
+  .publications-heading h1 {
+    font-size: 23px;
+  }
+
+  .publications-heading p {
+    font-size: 13px;
+  }
+
+  .publications-heading-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .publications-stats {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .publications-stat {
+    padding: 15px 17px;
+  }
+
+  .publications-stat strong {
+    font-size: 21px;
+  }
+
+  .publications-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .publications-search,
+  .publications-filter,
+  .publications-year-filter {
+    width: 100%;
+    max-width: none;
+    flex-basis: auto;
+  }
+
+  .publications-filter select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .publication-card {
+    padding: 19px;
+  }
+
+  .publication-card h3 {
+    font-size: 16px;
+  }
+
+  .publication-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .publication-view-button {
+    width: 100%;
+  }
+}

@@ -1,3 +1,4 @@
+import { supabase } from '../../lib/supabase'
 import {
   ArrowRight,
   Bookmark,
@@ -7,7 +8,9 @@ import {
   BriefcaseBusiness,
   ChevronDown,
   ChevronRight,
+  Download,
   FlaskConical,
+  FileText,
   Home,
   MessageCircle,
   MoreHorizontal,
@@ -18,7 +21,7 @@ import {
   ThumbsUp,
   Users,
 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import './Feed.css'
@@ -31,16 +34,26 @@ import {
   useAuthStore,
 } from '../../stores/authStore'
 
+interface PostDocument {
+  name: string
+  path: string
+  type: string
+  size: number
+}
+
 interface FeedPost {
-  id: number
+  id: string
   authorId: string
   authorName: string
   initials: string
   role: string
   time: string
+  createdAt: string
   type: 'post' | 'research' | 'discussion'
   content: string[]
   tags: string[]
+  mediaUrls: string[]
+  documents: PostDocument[]
   likes: number
   comments: number
   shares: number
@@ -51,84 +64,12 @@ interface FeedPost {
 }
 
 interface CommentItem {
-  id: number
-  postId: number
+  id: string
+  postId: string
   author: string
   initials: string
   content: string
 }
-
-const initialPosts: FeedPost[] = [
-  {
-    id: 3,
-    authorId: 'user-004',
-    authorName: 'Neha Singh',
-    initials: 'NS',
-    role: 'Pharmacy Student',
-    time: '8h',
-    type: 'discussion',
-    content: [
-      'What skills do you think pharmacy students should focus on before entering the pharmaceutical industry?',
-    ],
-    tags: [
-      '#PharmacyStudents',
-      '#CareerDevelopment',
-      '#PharmaIndustry',
-    ],
-    likes: 42,
-    comments: 18,
-    shares: 2,
-    liked: false,
-    saved: false,
-  },
-  {
-    id: 2,
-    authorId: 'user-003',
-    authorName: 'Rahul Mehta',
-    initials: 'RM',
-    role: 'Pharmaceutical Researcher',
-    time: '4h',
-    type: 'research',
-    content: [
-      'Looking for collaborators interested in drug discovery and computational approaches to pharmaceutical research.',
-    ],
-    tags: [
-      '#DrugDiscovery',
-      '#PharmaResearch',
-      '#ResearchCollaboration',
-    ],
-    likes: 17,
-    comments: 5,
-    shares: 4,
-    liked: false,
-    saved: false,
-    researchTitle: 'Research collaboration',
-    researchMeta: 'Drug Discovery · Remote',
-  },
-  {
-    id: 1,
-    authorId: 'user-002',
-    authorName: 'Dr. Ananya Sharma',
-    initials: 'AS',
-    role: 'Clinical Pharmacist',
-    time: '2h',
-    type: 'post',
-    content: [
-      'Excited to share our latest work on improving medication safety in clinical pharmacy practice.',
-      'Looking forward to connecting with professionals interested in pharmacovigilance and patient safety.',
-    ],
-    tags: [
-      '#Pharmacovigilance',
-      '#ClinicalPharmacy',
-      '#PatientSafety',
-    ],
-    likes: 24,
-    comments: 8,
-    shares: 4,
-    liked: false,
-    saved: false,
-  },
-]
 
 const pharmalinkNews = [
   {
@@ -150,6 +91,8 @@ const pharmalinkNews = [
 
 const initialComments: CommentItem[] = []
 
+
+
 type FeedFilter =
   | 'For You'
   | 'Following'
@@ -165,8 +108,11 @@ function Feed() {
     currentUser,
   } = useAuthStore()
 
-  const [posts, setPosts] =
-    useState<FeedPost[]>(initialPosts)
+
+  const [sortMode, setSortMode] = useState<SortMode>('Top')
+  const [posts, setPosts] = useState<FeedPost[]>([])
+  const [postsLoading, setPostsLoading] = useState(true)
+  const [postsError, setPostsError] = useState('')
 
   const [comments, setComments] =
     useState<CommentItem[]>(initialComments)
@@ -174,37 +120,110 @@ function Feed() {
   const [activeFilter, setActiveFilter] =
     useState<FeedFilter>('For You')
 
-  const [sortMode, setSortMode] =
-    useState<SortMode>('Top')
-
   const [sortOpen, setSortOpen] =
     useState(false)
 
-  const [commentOpen, setCommentOpen] =
-    useState<number | null>(null)
+  const [commentOpen, setCommentOpen] = useState<string | null>(null)
+
 
   const [commentText, setCommentText] =
     useState('')
 
-  const [shareMessage, setShareMessage] =
-    useState<number | null>(null)
+  const [shareMessage, setShareMessage] = useState<string | null>(null)
+  const [shareMenuOpen, setShareMenuOpen] = useState<string | null>(null)
 
-  /*
-   * Added product-level controls. These do not replace the existing
-   * feed logic; they make the existing controls actually useful.
-   */
 
-  const [postMenuOpen, setPostMenuOpen] =
-    useState<number | null>(null)
+
+  const [postMenuOpen, setPostMenuOpen] = useState<string | null>(null)
 
   const [feedOptionsOpen, setFeedOptionsOpen] =
     useState(false)
 
-  const [hiddenPostIds, setHiddenPostIds] =
-    useState<number[]>([])
+  const [hiddenPostIds, setHiddenPostIds] = useState<string[]>([])
+  const [connectedPeople, setConnectedPeople] = useState<string[]>([])
 
-  const [connectedPeople, setConnectedPeople] =
-    useState<string[]>([])
+  useEffect(() => {
+  async function fetchPosts() {
+    setPostsLoading(true)
+    setPostsError('')
+
+    const { data, error } = await supabase
+      .from('posts')
+      .select(`
+        id,
+        author_id,
+        type,
+        content,
+        media_urls,
+        documents,
+        tags,
+        research_title,
+        research_field,
+        created_at,
+        profiles (
+          id,
+          name,
+          headline,
+          avatar_url
+        )
+      `)
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Error fetching posts:', error)
+      setPostsError(error.message)
+      setPostsLoading(false)
+      return
+    }
+
+    const formattedPosts: FeedPost[] = (data ?? []).map((post: any) => {
+      const author = Array.isArray(post.profiles)
+        ? post.profiles[0]
+        : post.profiles
+
+      const authorName = author?.name || 'PharmaLink Member'
+
+      const initials = authorName
+        .split(' ')
+        .map((part: string) => part[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase()
+
+      return {
+        id: post.id,
+        authorId: post.author_id,
+        authorName,
+        initials,
+        role: author?.headline || 'Pharmacy Professional',
+        time: new Date(post.created_at).toLocaleDateString(),
+        createdAt: post.created_at,
+        type:
+          post.type === 'research'
+            ? 'research'
+            : post.type === 'discussion'
+              ? 'discussion'
+              : 'post',
+        content: post.content ? [post.content] : [],
+        tags: post.tags || [],
+        mediaUrls: post.media_urls || [],
+        documents: (post.documents ?? []) as PostDocument[],
+        likes: 0,
+        comments: 0,
+        shares: 0,
+        liked: false,
+        saved: false,
+        researchTitle: post.research_title || undefined,
+        researchMeta: post.research_field || undefined,
+      }
+    })
+
+    setPosts(formattedPosts)
+    setPostsLoading(false)
+  }
+
+  void fetchPosts()
+}, [])
 
   const userInitials =
     currentUser?.initials ?? 'AA'
@@ -231,11 +250,7 @@ function Feed() {
     )
 
     if (activeFilter === 'Following') {
-      return result.filter(
-        (post) =>
-          post.authorId === 'user-002' ||
-          post.authorId === 'user-003',
-      )
+      return []
     }
 
     if (activeFilter === 'Trending') {
@@ -250,15 +265,11 @@ function Feed() {
       )
     }
 
-    if (activeFilter === 'Latest') {
+    if (activeFilter === 'Latest' || sortMode === 'Latest') {
       return result.sort(
-        (a, b) => b.id - a.id,
-      )
-    }
-
-    if (sortMode === 'Latest') {
-      return result.sort(
-        (a, b) => b.id - a.id,
+        (a, b) =>
+        new Date(b.createdAt).getTime() -
+        new Date(a.createdAt).getTime(),
       )
     }
 
@@ -284,42 +295,203 @@ function Feed() {
    * =========================================================
    */
 
-  function handleCreatePost(
-    content: string,
-    type: string,
-  ) {
-    const cleanContent =
-      content.trim()
 
-    if (!cleanContent) {
-      return
+async function handleCreatePost(
+  content: string,
+  type: string,
+  attachments: File[] = [],
+  documentFile: File | null = null,
+): Promise<void> {
+  const cleanContent = content.trim()
+
+  if (
+    !cleanContent &&
+    attachments.length === 0 &&
+    !documentFile
+  ) {
+    throw new Error('Please write something or attach a file.')
+  }
+
+  if (!currentUser?.id) {
+    throw new Error('You must be signed in to publish a post.')
+  }
+
+  // Validate image and video attachments.
+  const invalidFile = attachments.find(
+    (file) =>
+      !file.type.startsWith('image/') &&
+      !file.type.startsWith('video/'),
+  )
+
+  if (invalidFile) {
+    throw new Error(
+      `${invalidFile.name} is not a supported image or video.`,
+    )
+  }
+
+  if (attachments.length > 5) {
+    throw new Error('You can upload a maximum of 5 media files.')
+  }
+
+  const oversizedMedia = attachments.find(
+    (file) => file.size > 50 * 1024 * 1024,
+  )
+
+  if (oversizedMedia) {
+    throw new Error(
+      `${oversizedMedia.name} exceeds the 50 MB file limit.`,
+    )
+  }
+
+  // Validate the document.
+  if (documentFile) {
+    const allowedExtensions = /\.(pdf|doc|docx|ppt|pptx|txt)$/i
+
+    if (!allowedExtensions.test(documentFile.name)) {
+      throw new Error(
+        'Only PDF, Word, PowerPoint and TXT documents are supported.',
+      )
     }
 
+    if (documentFile.size > 20 * 1024 * 1024) {
+      throw new Error('Document size must be 20 MB or less.')
+    }
+  }
+
+  const databasePostType =
+    type === 'research'
+      ? 'research'
+      : type === 'discussion'
+        ? 'discussion'
+        : 'post'
+
+  const uploadedMediaPaths: string[] = []
+  const uploadedDocumentPaths: string[] = []
+
+  try {
+    // 1. Upload images and videos.
+    const mediaUrls: string[] = []
+
+    for (const file of attachments) {
+      const safeFileName = file.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        '_',
+      )
+
+      const filePath =
+        `${currentUser.id}/${crypto.randomUUID()}/${safeFileName}`
+
+      const { error: uploadError } = await supabase
+        .storage
+        .from('post-media')
+        .upload(filePath, file, {
+          contentType: file.type,
+          upsert: false,
+        })
+
+      if (uploadError) {
+        throw new Error(
+          `Unable to upload ${file.name}: ${uploadError.message}`,
+        )
+      }
+
+      uploadedMediaPaths.push(filePath)
+
+      const { data: publicUrlData } = supabase
+        .storage
+        .from('post-media')
+        .getPublicUrl(filePath)
+
+      mediaUrls.push(publicUrlData.publicUrl)
+    }
+
+    // 2. Upload the document to the private bucket.
+    const documents: PostDocument[] = []
+
+    if (documentFile) {
+      const safeFileName = documentFile.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        '_',
+      )
+
+      const documentPath =
+        `${currentUser.id}/${crypto.randomUUID()}/${safeFileName}`
+
+      const { error: documentUploadError } = await supabase
+        .storage
+        .from('post-documents')
+        .upload(documentPath, documentFile, {
+          contentType:
+            documentFile.type || 'application/octet-stream',
+          upsert: false,
+        })
+
+      if (documentUploadError) {
+        throw new Error(
+          `Unable to upload ${documentFile.name}: ${documentUploadError.message}`,
+        )
+      }
+
+      uploadedDocumentPaths.push(documentPath)
+
+      documents.push({
+        name: documentFile.name,
+        path: documentPath,
+        type: documentFile.type || 'application/octet-stream',
+        size: documentFile.size,
+      })
+    }
+
+    // 3. Save the post and attachment metadata in PostgreSQL.
+    const { data, error } = await supabase
+      .from('posts')
+      .insert({
+        author_id: currentUser.id,
+        type: databasePostType,
+        content: cleanContent,
+        tags: [],
+        media_urls: mediaUrls,
+        documents,
+      })
+      .select(`
+        id,
+        author_id,
+        type,
+        content,
+        media_urls,
+        documents,
+        created_at
+      `)
+      .single()
+
+    if (error) {
+      throw new Error(
+        error?.message || 'The post could not be saved.'
+      )
+    }
+
+    // 4. Display the new post immediately.
     const newPost: FeedPost = {
-      id:
-        Date.now(),
-      authorId:
-        currentUser?.id ??
-        'user-001',
-      authorName:
-        userName,
-      initials:
-        userInitials,
-      role:
-        userHeadline,
-      time:
-        'now',
+      id: data.id,
+      authorId: data.author_id,
+      authorName: userName,
+      initials: userInitials,
+      role: userHeadline,
+      time: 'now',
+      createdAt: data.created_at,
+
       type:
-        type === 'research'
+        data.type === 'research'
           ? 'research'
-          : type === 'discussion'
+          : data.type === 'discussion'
             ? 'discussion'
             : 'post',
-      content:
-        cleanContent
-          .split('\n')
-          .filter(Boolean),
+
+      content: data.content ? [data.content] : [],
       tags: [],
+      mediaUrls: data.media_urls || [],
+      documents: (data.documents ?? []) as PostDocument[],
+
       likes: 0,
       comments: 0,
       shares: 0,
@@ -327,11 +499,40 @@ function Feed() {
       saved: false,
     }
 
-    setPosts((current) => [
-      newPost,
-      ...current,
-    ])
+    setPosts((current) => [newPost, ...current])
+
+  } catch (error) {
+    // 5. Clean up uploaded media if post creation fails.
+    if (uploadedMediaPaths.length > 0) {
+      const { error: cleanupError } = await supabase
+        .storage
+        .from('post-media')
+        .remove(uploadedMediaPaths)
+
+      if (cleanupError) {
+        console.error('Media cleanup failed:', cleanupError)
+      }
+    }
+
+    // 6. Clean up the document if post creation fails.
+    if (uploadedDocumentPaths.length > 0) {
+      const { error: cleanupError } = await supabase
+        .storage
+        .from('post-documents')
+        .remove(uploadedDocumentPaths)
+
+      if (cleanupError) {
+        console.error('Document cleanup failed:', cleanupError)
+      }
+    }
+
+    console.error('Error publishing post:', error)
+
+    throw error instanceof Error
+      ? error
+      : new Error('Unable to publish your post.')
   }
+}
 
   /*
    * =========================================================
@@ -340,7 +541,7 @@ function Feed() {
    */
 
   function handleLike(
-    postId: number,
+    postId: string,
   ) {
     setPosts((current) =>
       current.map((post) => {
@@ -370,7 +571,7 @@ function Feed() {
    */
 
   function handleSave(
-    postId: number,
+    postId: string,
   ) {
     setPosts((current) =>
       current.map((post) =>
@@ -391,7 +592,7 @@ function Feed() {
    */
 
   function toggleComments(
-    postId: number,
+    postId: string,
   ) {
     setCommentOpen((current) =>
       current === postId
@@ -403,7 +604,7 @@ function Feed() {
   }
 
   function handleCommentSubmit(
-    postId: number,
+    postId: string,
   ) {
     const cleanComment =
       commentText.trim()
@@ -413,7 +614,7 @@ function Feed() {
     }
 
     const newComment: CommentItem = {
-      id: Date.now(),
+      id: Date.now().toString(),
       postId,
       author: userName,
       initials: userInitials,
@@ -440,33 +641,113 @@ function Feed() {
     setCommentText('')
   }
 
-  /*
-   * =========================================================
-   * SHARE
-   * =========================================================
-   */
 
-  function handleShare(
-    postId: number,
-  ) {
-    setShareMessage(postId)
-
-    setPosts((current) =>
-      current.map((post) =>
-        post.id === postId
-          ? {
-              ...post,
-              shares:
-                post.shares + 1,
-            }
-          : post,
-      ),
+  function toggleShareMenu(postId: string) {
+    setShareMenuOpen((current) =>
+      current === postId ? null : postId,
     )
+  }
+
+async function handleCopyLink(post: FeedPost) {
+  const postUrl = new URL(window.location.href)
+  postUrl.hash = `post-${post.id}`
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(postUrl.toString())
+    } else {
+      throw new Error('Clipboard API unavailable')
+    }
+
+    setShareMenuOpen(null)
+    setShareMessage(post.id)
 
     window.setTimeout(() => {
-      setShareMessage(null)
-    }, 1800)
+      setShareMessage((current) =>
+        current === post.id ? null : current,
+      )
+    }, 2000)
+  } catch (error) {
+    console.error('Clipboard API failed:', error)
+
+    // Fallback: copy using a temporary text field.
+    try {
+      const textArea = document.createElement('textarea')
+      textArea.value = postUrl.toString()
+      textArea.style.position = 'fixed'
+      textArea.style.left = '-9999px'
+
+      document.body.appendChild(textArea)
+      textArea.focus()
+      textArea.select()
+
+      const copied = document.execCommand('copy')
+      document.body.removeChild(textArea)
+
+      if (!copied) {
+        throw new Error('Fallback copy failed')
+      }
+
+      setShareMenuOpen(null)
+      setShareMessage(post.id)
+
+      window.setTimeout(() => {
+        setShareMessage((current) =>
+          current === post.id ? null : current,
+        )
+      }, 2000)
+    } catch (fallbackError) {
+      console.error('Fallback clipboard copy failed:', fallbackError)
+      setShareMenuOpen(null)
+    }
   }
+}
+
+  function handleRepost(postId: string) {
+    const originalPost = posts.find(
+      (post) => post.id === postId,
+    )
+
+    if (!originalPost) return
+
+    const repost: FeedPost = {
+      ...originalPost,
+      id: Date.now().toString(),
+      createdAt: new Date().toISOString(),
+      authorId: currentUser?.id ?? 'user-001',
+      authorName: userName,
+      initials: userInitials,
+      role: userHeadline,
+      time: 'now',
+      content: [
+        `Reposted from ${originalPost.authorName}`,
+        ...originalPost.content,
+      ],
+      likes: 0,
+      comments: 0,
+      shares: 0,
+      liked: false,
+      saved: false,
+    }
+
+    setPosts((current) => [
+      repost,
+      ...current.map((post) =>
+        post.id === postId
+          ? { ...post, shares: post.shares + 1 }
+          : post,
+      ),
+    ])
+
+    setShareMenuOpen(null)
+    setShareMessage(repost.id)
+    window.setTimeout(() => {
+      setShareMessage((current) =>
+        current === repost.id ? null : current,
+      )
+    }, 2000)
+  }
+
 
   /*
    * ---------------------------------------------------------
@@ -475,14 +756,14 @@ function Feed() {
    */
 
   function togglePostMenu(
-    postId: number,
+    postId: string,
   ) {
     setPostMenuOpen((current) =>
       current === postId ? null : postId,
     )
   }
 
-  function handleHidePost(postId: number) {
+  function handleHidePost(postId: string) {
     setHiddenPostIds((current) =>
       current.includes(postId)
         ? current
@@ -552,17 +833,10 @@ function Feed() {
       <main className="feed-main">
         <div className="feed-layout">
 
-          {/* =====================================================
-              LEFT COLUMN
-          ====================================================== */}
 
           <aside className="feed-left-column">
             <Sidebar />
           </aside>
-
-          {/* =====================================================
-              CENTER COLUMN
-          ====================================================== */}
 
           <section className="feed-center-column">
 
@@ -645,124 +919,88 @@ function Feed() {
 
             {/* Feed filters */}
 
-            <div className="feed-controls">
-
-              <div className="feed-filter-tabs">
-
+            <section className="feed-controls">
+              <div className="feed-filter-tabs" role="tablist" aria-label="Feed filters">
                 {(
                   [
                     'For You',
                     'Following',
-                    'Trending',
+                    'Trending', 
                     'Latest',
                   ] as FeedFilter[]
-                ).map((filter) => (
-                  <button
+                  ).map((filter) => (
+                    <button
                     key={filter}
                     type="button"
+                    role="tab"
+                    aria-selected={activeFilter === filter}
                     className={
-                      activeFilter ===
-                      filter
-                        ? 'active'
-                        : ''
+                      activeFilter === filter ? 'active' : ''
                     }
-                    onClick={() =>
-                      setActiveFilter(
-                        filter,
-                      )
-                    }
+                    onClick={() => setActiveFilter(filter)}
                   >
                     {filter}
                   </button>
                 ))}
-
               </div>
 
               <div className="feed-sort">
-
-                <span>
-                  Sort by
+                <span className="feed-sort-label">
+                  Showing <strong>{activeFilter}</strong> posts
                 </span>
 
                 <div className="feed-sort-wrapper">
-
                   <button
                     type="button"
                     className="feed-sort-button"
-                    onClick={() =>
-                      setSortOpen(
-                        (current) =>
-                          !current,
-                      )
-                    }
-                    aria-expanded={
-                      sortOpen
-                    }
+                    onClick={() => setSortOpen((current) => !current)}
+                    aria-expanded={sortOpen}
+                    aria-haspopup="true"
                   >
-                    <strong>
-                      {sortMode}
-                    </strong>
-
-                    <ChevronDown
-                      size={14}
-                    />
+                    <span className="feed-sort-caption">Sort by</span>
+                    <strong>{sortMode}</strong>
+                    <ChevronDown size={15} aria-hidden="true" />
                   </button>
 
                   {sortOpen && (
-                    <div className="feed-sort-menu">
-
-                      <button
-                        type="button"
-                        className={
-                          sortMode ===
-                          'Top'
-                            ? 'active'
-                            : ''
-                        }
-                        onClick={() => {
-                          setSortMode(
-                            'Top',
-                          )
-                          setSortOpen(
-                            false,
-                          )
-                        }}
-                      >
-                        Top
-                      </button>
-
-                      <button
-                        type="button"
-                        className={
-                          sortMode ===
-                          'Latest'
-                            ? 'active'
-                            : ''
-                        }
-                        onClick={() => {
-                          setSortMode(
-                            'Latest',
-                          )
-                          setSortOpen(
-                            false,
-                          )
-                        }}
-                      >
-                        Latest
-                      </button>
-
+                    <div className="feed-sort-menu" role="menu">
+                      {(['Top', 'Latest'] as SortMode[]).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          role="menuitem"
+                          className={sortMode === mode ? 'active' : ''}
+                          onClick={() => {
+                            setSortMode(mode)
+                            setSortOpen(false)
+                          }}
+                        >
+                          <span>{mode === 'Top' ? 'Top posts' : 'Most recent'}</span>
+                          {sortMode === mode && (
+                            <Check size={15} aria-hidden="true" />
+                          )}
+                        </button>
+                      ))}
                     </div>
                   )}
-
                 </div>
               </div>
-            </div>
+            </section>
 
             {/* Posts */}
 
             <div className="feed-post-list">
 
-              {visiblePosts.length === 0 ? (
+              {postsLoading ? (
+              <div className="feed-empty-state">
+                <p>Loading PharmaLink posts...</p>
+              </div>
+              ) : postsError ? (
+              <div className="feed-empty-state">
+                <h2>Unable to load posts.</h2>
+                <p>{postsError}</p>
+              </div>
+              ) : visiblePosts.length === 0 ? (
                 <div className="feed-empty-state">
                   <Users
                     size={28}
@@ -826,9 +1064,13 @@ function Feed() {
                       onCommentSubmit={
                         handleCommentSubmit
                       }
-                      onShare={
-                        handleShare
-                      }
+         
+                      shareMenuOpen={shareMenuOpen === post.id}
+                      onShare={toggleShareMenu}
+                      onCopyLink={handleCopyLink}
+                      onRepost={handleRepost}
+
+                      
                       postMenuOpen={
                         postMenuOpen ===
                         post.id
@@ -1267,29 +1509,30 @@ interface FeedPostCardProps {
   commentText: string
   shareMessage: boolean
   onLike: (
-    postId: number,
+    postId: string,
   ) => void
   onSave: (
-    postId: number,
+    postId: string,
   ) => void
   onCommentToggle: (
-    postId: number,
+    postId: string,
   ) => void
   onCommentTextChange: (
     value: string,
   ) => void
   onCommentSubmit: (
-    postId: number,
+    postId: string,
   ) => void
-  onShare: (
-    postId: number,
-  ) => void
+  shareMenuOpen: boolean
+  onShare: (postId: string) => void
+  onCopyLink: (post: FeedPost) => void
+  onRepost: (postId: string) => void  
   postMenuOpen: boolean
   onPostMenuToggle: (
-    postId: number,
+    postId: string,
   ) => void
   onHidePost: (
-    postId: number,
+    postId: string,
   ) => void
   onCopyPost: (
     post: FeedPost,
@@ -1301,20 +1544,46 @@ function FeedPostCard({
   comments,
   commentOpen,
   commentText,
-  shareMessage,
+  shareMessage, 
+  shareMenuOpen,
   onLike,
   onSave,
   onCommentToggle,
   onCommentTextChange,
   onCommentSubmit,
   onShare,
+  onCopyLink,
+  onRepost,
   postMenuOpen,
   onPostMenuToggle,
   onHidePost,
   onCopyPost,
 }: FeedPostCardProps) {
+  async function handleDocumentDownload(doc: PostDocument) {
+  const { data, error } = await supabase
+    .storage
+    .from('post-documents')
+    .createSignedUrl(doc.path, 60, {
+    download: doc.name,
+  })
+
+  if (error || !data?.signedUrl) {
+    console.error('Document download failed:', error)
+    alert('Unable to download this document. Please try again.')
+    return
+  }
+
+  const link = window.document.createElement('a')
+  link.href = data.signedUrl
+  link.download = doc.name
+  link.target = '_blank'
+
+  window.document.body.appendChild(link)
+  link.click()
+  window.document.body.removeChild(link)
+}
   return (
-    <article className="feed-post">
+    <article className="feed-post" id={`post-${post.id}`}>
 
       <div className="feed-post-header">
 
@@ -1433,6 +1702,65 @@ function FeedPostCard({
         </div>
       )}
 
+      {post.mediaUrls && post.mediaUrls.length > 0 && (
+  <div className="feed-post-media">
+    {post.mediaUrls.map((url, index) => {
+      const pathname = new URL(url).pathname.toLowerCase()
+
+      const isVideo = /\.(mp4|webm|mov|m4v|ogg)$/i.test(pathname)
+
+      return isVideo ? (
+        <video
+          key={`${url}-${index}`}
+          src={url}
+          controls
+          preload="metadata"
+          className="feed-post-video"
+        />
+      ) : (
+        <img
+          key={`${url}-${index}`}
+          src={url}
+          alt={`Post attachment ${index + 1}`}
+          loading="lazy"
+          className="feed-post-image"
+        />
+      )
+    })}
+  </div>
+)}
+{post.documents && post.documents.length > 0 && (
+  <div className="feed-post-documents">
+    {post.documents.map((doc, index) => (
+      <div
+        className="feed-post-document"
+        key={`${doc.path}-${index}`}
+      >
+        <div className="feed-post-document-icon">
+          <FileText size={22} />
+        </div>
+
+        <div className="feed-post-document-info">
+          <strong>{doc.name}</strong>
+
+          <span>
+            {(doc.size / (1024 * 1024)).toFixed(2)} MB
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => handleDocumentDownload(doc)}
+          aria-label={`Download ${doc.name}`}
+          title="Download document"
+        >
+          <Download size={18} />
+        </button>
+      </div>
+    ))}
+  </div>
+)}
+
       {post.tags.length > 0 && (
         <div className="feed-post-tags">
 
@@ -1521,27 +1849,42 @@ function FeedPostCard({
           </span>
         </button>
 
-        <button
-          type="button"
-          onClick={() =>
-            onShare(post.id)
-          }
-          className={
-            shareMessage
-              ? 'active'
-              : ''
-          }
-        >
-          <Share2
-            size={17}
-          />
+        <div className="feed-share-wrapper">
+          <button
+            type="button"
+            className={shareMenuOpen ? 'active' : ''}
+            onClick={() => onShare(post.id)}
+            aria-expanded={shareMenuOpen}
+            aria-haspopup="menu"
+            >
+              <Share2 size={17} />
+              <span>Share</span>
 
-          <span>
-            {shareMessage
-              ? 'Shared'
-              : 'Share'}
-          </span>
-        </button>
+            </button>
+            {shareMenuOpen && (
+              <div className="feed-share-menu" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => onCopyLink(post)}
+                >
+                    <Copy size={15} />
+                    <span>Copy link</span>
+
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => onRepost(post.id)}
+                  >
+                    <Share2 size={15} />
+                    <span>Repost</span>
+
+                  </button>
+              </div>
+            )}
+          </div>
 
         <button
           type="button"
@@ -1570,8 +1913,8 @@ function FeedPostCard({
               : 'Save'}
           </span>
         </button>
-
-      </div>
+        </div>        
+      
 
       {commentOpen && (
         <div className="feed-comments">

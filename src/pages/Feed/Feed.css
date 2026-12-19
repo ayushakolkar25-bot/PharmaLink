@@ -974,7 +974,7 @@
 
   color: #34434e;
 
-  font-size: 11px;
+  font-size: 17px;
 
   line-height: 1.65;
 
@@ -1002,7 +1002,7 @@
 
   color: #006241;
 
-  font-size: 8px;
+  font-size: 12px;
 
   font-weight: 700;
 
@@ -1022,7 +1022,7 @@
 
   color: #8a969e;
 
-  font-size: 8px;
+  font-size: 12px;
 
 }
 
@@ -1046,7 +1046,7 @@
 
   color: #65737d;
 
-  font-size: 9px;
+  font-size: 11px;
 
   font-weight: 700;
 
@@ -1125,7 +1125,7 @@
 
   color: #849099;
 
-  font-size: 8px;
+  font-size: 12px;
 
 }
 
@@ -1166,6 +1166,62 @@
   border-bottom: 1px solid #e7ecea;
 
 }
+
+
+.feed-share-wrapper {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.feed-share-wrapper > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.feed-share-menu {
+  position: absolute;
+  z-index: 100;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: 160px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e9e5;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(23, 33, 43, 0.12);
+  transform: translateX(-50%);
+}
+
+.feed-share-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 10px;
+  color: #26352f;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 19px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.feed-share-menu button:hover {
+  background: #f0f7f3;
+  color: #006241;
+}
+
 
 .feed-card-heading > div {
 
@@ -1493,7 +1549,7 @@
 
   color: #006241;
 
-  font-size: 7px;
+  font-size: 11px;
 
   font-weight: 800;
 
@@ -1507,7 +1563,7 @@
 
   color: #33424d;
 
-  font-size: 12px;
+  font-size: 14px;
 
   line-height: 1.4;
 
@@ -1781,7 +1837,7 @@
 
   .feed-post-actions button {
 
-    font-size: 8px;
+    font-size: 11px;
 
   }
 
@@ -2471,7 +2527,7 @@
 
   color: #53626d;
 
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 600;
 
@@ -2485,7 +2541,7 @@
 
   color: #8a969e;
 
-  font-size: 8px;
+  font-size: 12px;
 
   line-height: 1.4;
 
@@ -2505,7 +2561,7 @@
 
   color: #006241;
 
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 800;
 
@@ -2545,7 +2601,7 @@
 
   color: #53626d;
 
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 600;
 
@@ -2587,7 +2643,7 @@
 
   color: #8a969e;
 
-  font-size: 7px;
+  font-size: 12px;
 
   font-weight: 800;
 
@@ -2611,7 +2667,7 @@
 
   color: #53626d;
 
-  font-size: 9px;
+  font-size: 12px;
 
   font-weight: 600;
 
@@ -2795,7 +2851,7 @@
   padding: 9px 16px;
   border-top: 1px solid #edf1ef;
   color: #8a969e;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .feed-post-stats span {
@@ -2988,7 +3044,7 @@
     height: 50px !important;
     min-height: 50px !important;
     gap: 4px;
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .feed-post-actions button svg {
@@ -3294,6 +3350,7 @@ button.feed-person-connect {
   border: 1px solid #dce5e2;
   border-radius: 9px;
   background: #ffffff;
+  font-size: 20px;
 }
 
 .feed-news-heading {
@@ -3304,10 +3361,12 @@ button.feed-person-connect {
   gap: 10px;
   padding: 10px 13px 9px;
   border-bottom: 1px solid #e7ecea;
+  font-size: 20px;
 }
 
 .feed-news-heading > div {
   min-width: 0;
+  font-size: 20px;
 }
 
 .feed-news-heading span {
@@ -3323,7 +3382,7 @@ button.feed-person-connect {
 .feed-news-heading h2 {
   margin: 0;
   color: #263640;
-  font-size: 13px;
+  font-size: 17px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
@@ -3366,7 +3425,7 @@ button.feed-person-connect {
 .feed-news-category {
   grid-column: 1 / -1;
   color: #4169e1;
-  font-size: 7px;
+  font-size: 10px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: 0.11em;
@@ -3376,20 +3435,20 @@ button.feed-person-connect {
   min-width: 0;
   grid-column: 1;
   color: #263640;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
   font-weight: 700;
 }
 
 .feed-news-item.featured strong {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .feed-news-time {
   align-self: end;
   grid-column: 2;
   color: #8a969e;
-  font-size: 7px;
+  font-size: 10px;
   line-height: 1;
   white-space: nowrap;
 }
@@ -3401,7 +3460,7 @@ button.feed-person-connect {
   gap: 5px;
   padding: 0 13px;
   color: #006241;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
 }
@@ -3410,26 +3469,22 @@ button.feed-person-connect {
   color: #004f35;
 }
 
-/* ------------------------------------------------------------
-   Right rail card consistency
-   ------------------------------------------------------------ */
-
 .feed-right-column .feed-discover-card,
 .feed-right-column .feed-trending {
   border-radius: 9px;
 }
 
 .feed-right-column .feed-card-heading {
-  padding: 11px 13px 9px;
+  padding: 11px 0px 9px;
 }
 
 .feed-right-column .feed-card-heading span {
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-card-heading h2 {
   margin-top: 4px;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .feed-right-column .feed-research-feature {
@@ -3438,19 +3493,19 @@ button.feed-person-connect {
 
 .feed-right-column .feed-research-feature strong {
   margin-top: 5px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.38;
 }
 
 .feed-right-column .feed-research-feature p {
   margin: 5px 0 9px;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
 .feed-right-column .feed-research-feature a,
 .feed-right-column .feed-card-footer-link {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-job-item {
@@ -3460,12 +3515,12 @@ button.feed-person-connect {
 }
 
 .feed-right-column .feed-job-item strong {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-job-item span {
   margin-top: 2px;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .feed-right-column .feed-person {
@@ -3477,16 +3532,16 @@ button.feed-person-connect {
 .feed-right-column .feed-person-avatar {
   width: 31px;
   height: 31px;
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-person-info strong {
-  font-size: 8px;
+  font-size: 13px;
 }
 
 .feed-right-column .feed-person-info span {
   margin-top: 1px;
-  font-size: 6px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-person button {
@@ -3500,7 +3555,7 @@ button.feed-person-connect {
 }
 
 .feed-right-column .feed-trending > span {
-  font-size: 7px;
+  font-size: 12px;
 }
 
 .feed-right-column .feed-trending h2 {
@@ -3515,14 +3570,14 @@ button.feed-person-connect {
 
 .feed-right-column .feed-trending-tags span {
   padding: 5px 7px;
-  font-size: 6px;
+  font-size: 12px;
 }
 
 /* The bottom profile prompt should feel like a task, not another ad. */
 .feed-right-column .feed-network-copy {
   margin: 11px 13px 12px;
   color: #4e5d65;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -3549,4 +3604,545 @@ button.feed-person-connect {
   .feed-news-card {
     display: none;
   }
+}
+
+
+
+
+
+
+
+
+/* Force the four action items into equal-width columns */
+.feed-page .feed-post-actions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-template-rows: 44px !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 44px !important;
+  box-sizing: border-box !important;
+}
+
+
+
+.feed-page .feed-post-actions > button {
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap;
+  box-sizing: border-box !important;
+}
+
+/* Keep Share in the third column */
+.feed-page .feed-post-actions > .feed-share-wrapper > button {
+  width: 100% !important;
+  height: 44px !important;
+  justify-content: center !important;
+}
+
+/* Preserve the dropdown's positioning */
+.feed-page .feed-post-actions .feed-share-menu {
+  position: absolute !important;
+  z-index: 200 !important;
+  bottom: calc(100% + 8px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Position the Share dropdown directly below the Share button */
+.feed-page .feed-post-actions .feed-share-wrapper {
+  position: relative !important;
+}
+
+.feed-page .feed-post-actions .feed-share-menu {
+  position: absolute !important;
+  top: calc(100% + 2px) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Restore consistent spacing between post cards */
+.feed-page .feed-post {
+  margin-bottom: 16px !important;
+}
+
+/* Keep Share as the anchor for its dropdown */
+.feed-page .feed-post-actions > .feed-share-wrapper {
+  display: flex !important;
+  position: relative !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+
+/* Position the dropdown directly below the Share button */
+.feed-page .feed-post-actions > .feed-share-wrapper .feed-share-menu {
+  position: absolute !important;
+  top: calc(100% + 4px) !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
+}
+
+/* Ensure the post and action row don't clip the menu */
+.feed-page .feed-post,
+.feed-page .feed-post-actions {
+  overflow: visible !important;
+}
+
+/* Stabilize all four post action columns */
+.feed-page .feed-post-actions {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Like, Comment and Save */
+.feed-page .feed-post-actions > button {
+  grid-row: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+/* Share occupies column three */
+.feed-page .feed-post-actions > .feed-share-wrapper {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Share button matches the other actions */
+.feed-page .feed-post-actions > .feed-share-wrapper > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+/* Save must stay in the fourth column */
+.feed-page .feed-post-actions > button:last-child {
+  grid-column: 4 !important;
+  grid-row: 1 !important;
+}
+
+/* =========================================================
+   PHARMALINK — FEED FILTERS & SORT TOOLBAR
+========================================================= */
+
+.feed-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  margin: 2px 0 0;
+  border-bottom: 1px solid #dfe8e3;
+}
+
+/* Filter navigation */
+
+.feed-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid #e6ece8;
+}
+
+.feed-filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-filter-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 43px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: #718078;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.feed-filter-tabs button:hover {
+  background: #edf5f1;
+  color: #006241;
+}
+
+.feed-filter-tabs button.active {
+  background: #edf6f1;
+  color: #006241;
+  font-weight: 700;
+}
+
+.feed-filter-tabs button.active::after {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 12px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: #006241;
+  content: "";
+}
+
+/* Sorting toolbar */
+
+.feed-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 49px;
+  padding: 7px 2px;
+}
+
+.feed-sort-label {
+  overflow: hidden;
+  color: #7b8982;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-sort-label strong {
+  color: #34473d;
+  font-weight: 700;
+}
+
+.feed-sort-wrapper {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.feed-sort-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #dce7e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #34473d;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.feed-sort-button:hover,
+.feed-sort-button[aria-expanded="true"] {
+  border-color: #a5cbb9;
+  background: #f6faf8;
+  box-shadow: 0 2px 6px rgba(0, 98, 65, 0.05);
+}
+
+.feed-sort-caption {
+  color: #839087;
+  font-weight: 500;
+}
+
+.feed-sort-button strong {
+  color: #006241;
+  font-weight: 700;
+}
+
+.feed-sort-button svg {
+  color: #718078;
+  transition: transform 180ms ease;
+}
+
+.feed-sort-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+
+.feed-sort-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  z-index: 50;
+  width: 170px;
+  padding: 5px;
+  border: 1px solid #e0e9e4;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(23, 33, 43, 0.12);
+  animation: feed-sort-enter 150ms ease-out;
+}
+
+.feed-sort-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #52635a;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background 150ms ease;
+}
+
+.feed-sort-menu button:hover {
+  background: #f1f7f3;
+  color: #006241;
+}
+
+.feed-sort-menu button.active {
+  background: #eaf5ef;
+  color: #006241;
+  font-weight: 700;
+}
+
+.feed-sort-menu button svg {
+  flex-shrink: 0;
+  color: #006241;
+}
+
+@keyframes feed-sort-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Keyboard accessibility */
+
+.feed-filter-tabs button:focus-visible,
+.feed-sort-button:focus-visible,
+.feed-sort-menu button:focus-visible {
+  outline: 2px solid #006241;
+  outline-offset: 2px;
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .feed-controls {
+    margin-top: 0;
+  }
+
+  .feed-filter-tabs {
+    gap: 2px;
+  }
+
+  .feed-filter-tabs button {
+    min-height: 41px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .feed-sort {
+    min-height: 45px;
+    gap: 8px;
+  }
+
+  .feed-sort-label {
+    font-size: 10px;
+  }
+
+  .feed-sort-button {
+    min-height: 32px;
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed-filter-tabs button,
+  .feed-sort-button,
+  .feed-sort-button svg,
+  .feed-sort-menu button {
+    transition: none;
+  }
+
+  .feed-sort-menu {
+    animation: none;
+  }
+}
+
+/* Share action confirmation */
+.feed-share-feedback {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 12px 10px;
+  color: #006241;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.feed-share-feedback svg {
+  flex-shrink: 0;
+}
+.feed-post-media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.feed-post-image,
+.feed-post-video {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #f4f6f5;
+}
+
+.feed-post-video {
+  object-fit: contain;
+}
+
+.feed-post-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.feed-post-document {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1px solid #e4e9e6;
+  border-radius: 10px;
+  background: #f8fbf9;
+}
+
+.feed-post-document-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #e8f4ee;
+  color: #006241;
+}
+
+.feed-post-document-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.feed-post-document-info strong {
+  overflow-wrap: anywhere;
+  color: #26352e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.feed-post-document-info span {
+  color: #78847d;
+  font-size: 12px;
+}
+
+.feed-post-document > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #e8f4ee;
+  color: #006241;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.feed-post-document > button:hover {
+  background: #d5eadd;
 }

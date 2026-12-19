@@ -15,10 +15,12 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
+import { supabase } from '../../lib/supabase'
+
 
 function Register() {
   const navigate = useNavigate()
-
+  
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -27,15 +29,18 @@ function Register() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [acceptedTerms, setAcceptedTerms] = useState(false)
   const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setError('')
+    setSuccessMessage('')
 
     if (password.length < 8) {
       setError('Your password must contain at least 8 characters.')
       return
-    }
+   }
 
     if (password !== confirmPassword) {
       setError('Your passwords do not match. Please try again.')
@@ -47,8 +52,37 @@ function Register() {
       return
     }
 
-    // Temporary frontend flow. Connect backend registration here later.
-    navigate('/feed')
+    setLoading(true)
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: {
+            full_name: fullName.trim(),
+          },
+        },
+      })
+
+      if (error) throw error
+
+      if (data.session) {
+        navigate('/feed')
+      } else {
+        setSuccessMessage(
+          'Your account has been created. Please check your email to verify your account before signing in.'
+        ) 
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Registration failed. Please try again.'
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -892,6 +926,11 @@ function Register() {
                       {error}
                     </div>
                   )}
+                  {successMessage && (
+                    <div className="pl-register__error" role="status">
+                      {successMessage}
+                    </div>
+                  )}
 
                   <label className="pl-register__terms">
                     <input
@@ -908,9 +947,9 @@ function Register() {
                     </span>
                   </label>
 
-                  <button className="pl-register__submit" type="submit">
+                   <button className="pl-register__submit" type="submit" disabled={loading}>
                     <ArrowRight size={17} />
-                    <Link to="/feed">Continue</Link>
+                    {loading ? 'Creating account...' : 'Continue'}
                   </button>
                 </form>
 

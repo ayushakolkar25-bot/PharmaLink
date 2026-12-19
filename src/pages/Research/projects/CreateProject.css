@@ -1,0 +1,681 @@
+
+/* =========================================
+   PHARMALINK — CREATE PROJECT PAGE
+   ========================================= */
+
+.create-project-page {
+  min-height: 100vh;
+  background: #f5f8f6;
+  color: #263a31;
+  font-family: inherit;
+}
+
+.create-project-main {
+  width: 100%;
+  padding: 26px 0 50px;
+}
+
+.create-project-layout {
+  width: min(1280px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.create-project-left,
+.create-project-content {
+  min-width: 0;
+}
+
+.create-project-content {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+
+/* =========================================
+   BACK BUTTON
+   ========================================= */
+
+.create-project-back {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #65776c;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.create-project-back:hover {
+  color: #006241;
+}
+
+/* =========================================
+   PAGE INTRODUCTION
+   ========================================= */
+
+.create-project-heading {
+  padding: 2px 0 5px;
+}
+
+.create-project-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #00805a;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.create-project-heading h1 {
+  margin: 0;
+  color: #1e3329;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+
+.create-project-heading p {
+  max-width: 680px;
+  margin: 9px 0 0;
+  color: #748179;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   MAIN FORM
+   ========================================= */
+
+.create-project-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* =========================================
+   FORM SECTIONS
+   ========================================= */
+
+.create-project-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 21px;
+  border: 1px solid #dce7e1;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(24, 54, 40, 0.035);
+}
+
+.create-project-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.create-project-section-icon {
+  width: 41px;
+  height: 41px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #eaf5ef;
+  color: #006241;
+}
+
+.create-project-section-heading h2 {
+  margin: 0;
+  color: #293c32;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.create-project-section-heading p {
+  margin: 5px 0 0;
+  color: #89958e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM FIELDS
+   ========================================= */
+
+.create-project-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-project-field label {
+  color: #35483d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.create-project-field label span {
+  color: #d84d4d;
+}
+
+.create-project-field input,
+.create-project-field textarea,
+.create-project-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dce7e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #293c32;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.create-project-field input,
+.create-project-field select {
+  min-height: 43px;
+}
+
+.create-project-field textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.create-project-field input::placeholder,
+.create-project-field textarea::placeholder {
+  color: #a0aaa3;
+}
+
+.create-project-field input:focus,
+.create-project-field textarea:focus,
+.create-project-field select:focus {
+  border-color: #78ae94;
+  box-shadow: 0 0 0 3px rgba(0, 98, 65, 0.08);
+}
+
+.create-project-field small,
+.create-project-section > small {
+  color: #89958e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TWO-COLUMN FORM GRID
+   ========================================= */
+
+.create-project-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+/* =========================================
+   RESEARCH KEYWORDS
+   ========================================= */
+
+.create-project-tag-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.create-project-tag-input input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dce7e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #293c32;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.create-project-tag-input input:focus {
+  border-color: #78ae94;
+  box-shadow: 0 0 0 3px rgba(0, 98, 65, 0.08);
+}
+
+.create-project-tag-input input::placeholder {
+  color: #a0aaa3;
+}
+
+.create-project-tag-input > button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 0 13px;
+  border: 1px solid #006241;
+  border-radius: 8px;
+  background: #006241;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-project-tag-input > button:hover:not(:disabled) {
+  background: #004f35;
+}
+
+.create-project-tag-input > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.create-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.create-project-tags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #d7e9de;
+  border-radius: 6px;
+  background: #edf6f0;
+  color: #08724f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.create-project-tags button {
+  width: 17px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #648675;
+  cursor: pointer;
+}
+
+.create-project-tags button:hover {
+  background: #d9eade;
+  color: #b33b3b;
+}
+
+/* =========================================
+   COLLABORATION CHECKBOX
+   ========================================= */
+
+.create-project-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #e0eae3;
+  border-radius: 9px;
+  background: #f8fbf9;
+  cursor: pointer;
+}
+
+.create-project-checkbox input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #006241;
+  cursor: pointer;
+}
+
+.create-project-checkbox > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.create-project-checkbox strong {
+  color: #35483d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.create-project-checkbox small {
+  color: #89958e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SUBMISSION NOTICE
+   ========================================= */
+
+.create-project-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid #dce9e1;
+  border-radius: 9px;
+  background: #f0f7f2;
+  color: #08724f;
+}
+
+.create-project-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.create-project-notice p {
+  margin: 0;
+  color: #61766a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   FORM VALIDATION ERRORS
+   ========================================= */
+
+.create-project-errors {
+  padding: 15px 17px;
+  border: 1px solid #f0cccc;
+  border-radius: 9px;
+  background: #fff6f6;
+  color: #a53c3c;
+}
+
+.create-project-errors strong {
+  font-size: 12px;
+}
+
+.create-project-errors ul {
+  margin: 9px 0 0;
+  padding-left: 19px;
+}
+
+.create-project-errors li {
+  margin-bottom: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM ACTIONS
+   ========================================= */
+
+.create-project-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px 0 5px;
+}
+
+.create-project-cancel,
+.create-project-submit {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.create-project-cancel {
+  border: 1px solid #dce7e1;
+  background: #ffffff;
+  color: #65766c;
+}
+
+.create-project-cancel:hover {
+  border-color: #a8cbb6;
+  background: #f5f9f6;
+  color: #006241;
+}
+
+.create-project-submit {
+  border: 1px solid #006241;
+  background: #006241;
+  color: #ffffff;
+}
+
+.create-project-submit:hover {
+  border-color: #004f35;
+  background: #004f35;
+}
+
+/* =========================================
+   SUCCESS SCREEN
+   ========================================= */
+
+.create-project-success {
+  width: min(620px, calc(100% - 30px));
+  margin: 55px auto;
+  padding: 38px 32px;
+  border: 1px solid #dce7e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(24, 54, 40, 0.05);
+  text-align: center;
+}
+
+.create-project-success-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 19px;
+  border-radius: 17px;
+  background: #eaf5ef;
+  color: #006241;
+}
+
+.create-project-success h1 {
+  margin: 0 0 11px;
+  color: #24392e;
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.create-project-success > p {
+  max-width: 440px;
+  margin: 0 auto;
+  color: #748179;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.create-project-success-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 23px 0;
+  padding: 16px;
+  border: 1px solid #e2ebe5;
+  border-radius: 9px;
+  background: #f8fbf9;
+}
+
+.create-project-success-details strong {
+  color: #304238;
+  font-size: 14px;
+}
+
+.create-project-success-details span {
+  color: #829087;
+  font-size: 11px;
+}
+
+.create-project-success-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.create-project-secondary-button,
+.create-project-primary-button {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.create-project-secondary-button {
+  border: 1px solid #dce7e1;
+  background: #ffffff;
+  color: #65766c;
+}
+
+.create-project-primary-button {
+  border: 1px solid #006241;
+  background: #006241;
+  color: #ffffff;
+}
+
+.create-project-primary-button:hover {
+  background: #004f35;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+.create-project-page button:focus-visible,
+.create-project-page input:focus-visible,
+.create-project-page textarea:focus-visible,
+.create-project-page select:focus-visible {
+  outline: 3px solid rgba(0, 98, 65, 0.2);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+   ========================================= */
+
+@media (max-width: 1100px) {
+  .create-project-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .create-project-main {
+    padding-top: 18px;
+  }
+
+  .create-project-layout {
+    width: min(100% - 28px, 620px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .create-project-left {
+    display: none;
+  }
+
+  .create-project-heading h1 {
+    font-size: 24px;
+  }
+
+  .create-project-section {
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 480px) {
+  .create-project-layout {
+    width: calc(100% - 22px);
+  }
+
+  .create-project-heading h1 {
+    font-size: 22px;
+  }
+
+  .create-project-heading p {
+    font-size: 13px;
+  }
+
+  .create-project-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-project-section {
+    padding: 14px;
+    gap: 15px;
+  }
+
+  .create-project-section-heading h2 {
+    font-size: 14px;
+  }
+
+  .create-project-tag-input {
+    align-items: stretch;
+  }
+
+  .create-project-tag-input > button {
+    padding: 0 10px;
+  }
+
+  .create-project-actions {
+    flex-direction: column-reverse;
+  }
+
+  .create-project-cancel,
+  .create-project-submit {
+    width: 100%;
+  }
+
+  .create-project-success {
+    padding: 28px 18px;
+  }
+
+  .create-project-success-actions {
+    flex-direction: column;
+  }
+
+  .create-project-secondary-button,
+  .create-project-primary-button {
+    width: 100%;
+  }
+}

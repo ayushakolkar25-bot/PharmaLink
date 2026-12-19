@@ -1,0 +1,299 @@
+
+/* =========================================
+   PHARMALINK - RESEARCH OPPORTUNITIES
+========================================= */
+
+.research-opportunities {
+  width: 100%;
+  min-width: 0;
+  padding: 19px;
+  background: #ffffff;
+  border: 1px solid #e6ece8;
+  border-radius: 12px;
+  box-shadow: 0 2px 9px rgba(22, 57, 39, 0.025);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.research-opportunities-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.research-opportunities-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #16805d;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1.3px;
+}
+
+.research-opportunities-header h3 {
+  margin: 0;
+  color: #244735;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.research-opportunities-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #eaf4ee;
+  border-radius: 9px;
+  color: #176747;
+}
+
+/* =========================================
+   OPPORTUNITY LIST
+========================================= */
+
+.research-opportunities-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.research-opportunity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eff2ef;
+}
+
+.research-opportunity-item:last-child {
+  border-bottom: none;
+}
+
+/* =========================================
+   OPPORTUNITY ICONS
+========================================= */
+
+.research-opportunity-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.research-opportunity-icon.research {
+  background: #eaf4ee;
+  color: #176747;
+}
+
+.research-opportunity-icon.fellowship {
+  background: #edf1fb;
+  color: #536ca8;
+}
+
+.research-opportunity-icon.collaboration {
+  background: #f4effb;
+  color: #8163a7;
+}
+
+.research-opportunity-icon.grant {
+  background: #fff5e8;
+  color: #b28235;
+}
+
+/* =========================================
+   OPPORTUNITY CONTENT
+========================================= */
+
+.research-opportunity-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.research-opportunity-category {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px 7px;
+  margin-bottom: 6px;
+  background: #f0f6f2;
+  border-radius: 4px;
+  color: #397858;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.research-opportunity-content h4 {
+  margin: 0;
+  color: #31513e;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.research-opportunity-content > p {
+  margin: 5px 0 9px;
+  color: #87928a;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DEADLINE
+========================================= */
+
+.research-opportunity-deadline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: #8a958d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.research-opportunity-deadline svg {
+  flex-shrink: 0;
+  color: #829b89;
+}
+
+/* =========================================
+   OPPORTUNITY ACTION
+========================================= */
+
+.research-opportunity-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 5px;
+  padding: 0;
+  margin-top: 9px;
+  background: transparent;
+  border: none;
+  color: #16734f;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.research-opportunity-action:hover {
+  color: #004e34;
+}
+
+.research-opportunity-action svg {
+  transition: transform 0.2s ease;
+}
+
+.research-opportunity-action:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   VIEW ALL BUTTON
+========================================= */
+
+.research-opportunities-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 37px;
+  padding: 0 12px;
+  margin-top: 5px;
+  background: #eaf4ee;
+  border: 1px solid #d8e9de;
+  border-radius: 7px;
+  color: #176747;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.research-opportunities-view-all:hover {
+  background: #006241;
+  border-color: #006241;
+  color: #ffffff;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.research-opportunities-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 130px;
+  padding: 20px 12px;
+  color: #91a095;
+  text-align: center;
+}
+
+.research-opportunities-empty svg {
+  color: #7ca78c;
+}
+
+.research-opportunities-empty p {
+  max-width: 190px;
+  margin: 0;
+  color: #89948d;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   DISCLAIMER
+========================================= */
+
+.research-opportunities-disclaimer {
+  margin: 12px 0 0;
+  color: #9aa49d;
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .research-opportunities {
+    padding: 16px;
+  }
+
+  .research-opportunities-header h3 {
+    font-size: 14px;
+  }
+
+  .research-opportunity-item {
+    gap: 9px;
+    padding: 14px 0;
+  }
+
+  .research-opportunity-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .research-opportunity-content h4 {
+    font-size: 11px;
+  }
+}

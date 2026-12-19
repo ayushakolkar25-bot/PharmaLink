@@ -1,0 +1,485 @@
+
+/* =========================================
+   PHARMALINK - NETWORK PROFILE
+========================================= */
+
+.network-profile-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1440px;
+  min-height: calc(100vh - 70px);
+  margin: 0 auto;
+  padding: 28px 32px 50px;
+  background: #f7f9f8;
+}
+
+.network-profile-main {
+  min-width: 0;
+  width: 100%;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.network-profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px 0;
+  color: #718078;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.network-profile-back:hover {
+  color: #006241;
+}
+
+/* =========================================
+   PROFILE HEADER CARD
+========================================= */
+
+.network-profile-card {
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid #e6ede8;
+  border-radius: 14px;
+}
+
+.network-profile-cover {
+  height: 145px;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(82, 184, 154, 0.3),
+      transparent 30%
+    ),
+    linear-gradient(
+      115deg,
+      #dcefe3 0%,
+      #eaf5ed 48%,
+      #f2f8f3 100%
+    );
+  border-bottom: 1px solid #e4eee7;
+}
+
+.network-profile-header-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 0 28px 27px;
+}
+
+.network-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  margin-top: -48px;
+  color: #006241;
+  background: #e8f5ed;
+  border: 5px solid #ffffff;
+  border-radius: 50%;
+  font-size: 30px;
+  font-weight: 750;
+  box-shadow: 0 2px 8px rgba(0, 65, 43, 0.08);
+}
+
+.network-profile-heading {
+  flex: 1;
+  min-width: 0;
+  padding-top: 17px;
+}
+
+.network-profile-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+
+.network-profile-name-row h1 {
+  margin: 0;
+  color: #1d392b;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.network-profile-verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  color: #ffffff;
+  background: #1687d9;
+  border-radius: 50%;
+}
+
+.network-profile-designation {
+  margin: 0 0 8px;
+  color: #65766c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.network-profile-headline {
+  max-width: 600px;
+  margin: 0 0 14px;
+  color: #738178;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.network-profile-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-bottom: 13px;
+}
+
+.network-profile-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #829087;
+  font-size: 11px;
+}
+
+.network-profile-mutual {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #839087;
+  font-size: 12px;
+}
+
+.network-profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 145px;
+  flex-shrink: 0;
+  padding-top: 19px;
+}
+
+/* =========================================
+   PROFILE BUTTONS
+========================================= */
+
+.network-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.network-profile-button.primary {
+  color: #ffffff;
+  background: #006241;
+  border-color: #006241;
+}
+
+.network-profile-button.primary:hover {
+  background: #004e34;
+}
+
+.network-profile-button.follow {
+  color: #006241;
+  background: #ffffff;
+  border-color: #cfe1d5;
+}
+
+.network-profile-button.follow:hover {
+  background: #f0f7f2;
+}
+
+.network-profile-button.secondary {
+  color: #367454;
+  background: #edf7f0;
+  border-color: #d8ebdd;
+}
+
+.network-profile-button.connected {
+  color: #367454;
+  background: #edf7f0;
+  border-color: #d8ebdd;
+  cursor: default;
+}
+
+.network-profile-button.pending {
+  color: #8b7540;
+  background: #fff9e9;
+  border-color: #f1e5bd;
+}
+
+/* =========================================
+   PROFILE INFORMATION SECTIONS
+========================================= */
+
+.network-profile-section {
+  margin-bottom: 18px;
+  padding: 23px 25px;
+  background: #ffffff;
+  border: 1px solid #e6ede8;
+  border-radius: 13px;
+}
+
+.network-profile-section h2 {
+  margin: 0 0 17px;
+  color: #234333;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.network-profile-section > p {
+  margin: 0;
+  color: #6f7e74;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   PROFESSIONAL INFORMATION
+========================================= */
+
+.network-profile-information {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.network-profile-information-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+}
+
+.network-profile-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: #006241;
+  background: #eaf5ef;
+  border-radius: 9px;
+}
+
+.network-profile-information-item > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.network-profile-information-item span {
+  color: #89958d;
+  font-size: 11px;
+}
+
+.network-profile-information-item strong {
+  overflow-wrap: anywhere;
+  color: #42594a;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RESEARCH INTERESTS
+========================================= */
+
+.network-profile-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.network-profile-interests span {
+  padding: 8px 13px;
+  color: #367454;
+  background: #eff7f1;
+  border: 1px solid #dceee2;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================
+   PROFILE NOT FOUND
+========================================= */
+
+.network-profile-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 420px;
+  padding: 40px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e6ede8;
+  border-radius: 14px;
+}
+
+.network-profile-not-found > svg {
+  margin-bottom: 17px;
+  color: #006241;
+}
+
+.network-profile-not-found h2 {
+  margin: 0 0 9px;
+  color: #234333;
+  font-size: 20px;
+}
+
+.network-profile-not-found p {
+  margin: 0 0 20px;
+  color: #849087;
+  font-size: 13px;
+}
+
+.network-profile-not-found button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 15px;
+  color: #ffffff;
+  background: #006241;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .network-profile-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px 20px 40px;
+  }
+
+  .network-profile-header-content {
+    gap: 16px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .network-profile-information {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 850px) {
+  .network-profile-layout {
+    grid-template-columns: 1fr;
+    padding: 22px 18px 36px;
+  }
+
+  .network-profile-header-content {
+    flex-wrap: wrap;
+  }
+
+  .network-profile-actions {
+    flex-direction: row;
+    width: 100%;
+    padding-top: 5px;
+  }
+
+  .network-profile-actions button {
+    flex: 1;
+  }
+
+  .network-profile-information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .network-profile-layout {
+    padding: 17px 12px 30px;
+  }
+
+  .network-profile-cover {
+    height: 105px;
+  }
+
+  .network-profile-header-content {
+    gap: 12px;
+    padding: 0 16px 20px;
+  }
+
+  .network-profile-avatar {
+    width: 88px;
+    height: 88px;
+    margin-top: -39px;
+    font-size: 24px;
+  }
+
+  .network-profile-heading {
+    flex-basis: calc(100% - 105px);
+    padding-top: 12px;
+  }
+
+  .network-profile-name-row h1 {
+    font-size: 20px;
+  }
+
+  .network-profile-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .network-profile-actions {
+    flex-direction: column;
+  }
+
+  .network-profile-section {
+    padding: 19px 17px;
+  }
+
+  .network-profile-information {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .network-profile-interests {
+    gap: 7px;
+  }
+
+  .network-profile-interests span {
+    font-size: 11px;
+  }
+}

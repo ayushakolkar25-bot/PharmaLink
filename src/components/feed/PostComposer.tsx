@@ -22,7 +22,12 @@ import './PostComposer.css'
 interface PostComposerProps {
   userInitials: string
   userName: string
-  onSubmit: (content: string, type: string) => void
+  onSubmit: (
+  content: string,
+  type: string,
+  attachments: File[],
+  documentFile: File | null
+) => Promise<void>
 }
 
 type ComposerType =
@@ -154,6 +159,9 @@ function PostComposer({
 
   const [content, setContent] = useState('')
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+
   const [postType, setPostType] =
     useState<ComposerType>('post')
 
@@ -187,8 +195,7 @@ function PostComposer({
   const [attachments, setAttachments] =
     useState<File[]>([])
 
-  const [documentAttached, setDocumentAttached] =
-    useState(false)
+  const [documentFile, setDocumentFile] = useState<File | null>(null);
 
   const [pollOpen, setPollOpen] =
     useState(false)
@@ -222,6 +229,8 @@ function PostComposer({
     setPollOpen(false)
   }
 
+  
+
   function openComposer(
     type: ComposerType = 'post',
   ) {
@@ -238,7 +247,7 @@ function PostComposer({
     setCommentsPermission('Anyone')
     setBrandPartnership(false)
     setAttachments([])
-    setDocumentAttached(false)
+    setDocumentFile(null)
     setOccasion(null)
     setPollQuestion('')
     setPollOptions(['', ''])
@@ -297,8 +306,58 @@ function PostComposer({
       )
     })
 
+    
+
     setEmojiOpen(false)
   }
+
+
+function handleDocumentSelected(
+  event: React.ChangeEvent<HTMLInputElement>
+) {
+  const input = event.currentTarget;
+  const file = input.files?.[0];
+
+  if (!file) return;
+
+  // Check the file extension without using a regular expression.
+  const extension = file.name
+    .split('.')
+    .pop()
+    ?.toLowerCase();
+
+  const allowedExtensions = [
+    'pdf',
+    'doc',
+    'docx',
+    'ppt',
+    'pptx',
+    'txt',
+  ];
+
+  if (!extension || !allowedExtensions.includes(extension)) {
+    alert('Please select a PDF, Word, PowerPoint, or TXT document.');
+    input.value = '';
+    return;
+  }
+
+  // Maximum file size: 20 MB.
+  const maxSize = 20 * 1024 * 1024;
+
+  if (file.size > maxSize) {
+    alert('Document size must be 20 MB or less.');
+    input.value = '';
+    return;
+  }
+
+  // Store the selected document.
+  setDocumentFile(file);
+  setSubmitError('');
+
+  // Allow selecting the same file again.
+  input.value = '';
+}
+
 
   function handleFilesSelected(
     event: React.ChangeEvent<HTMLInputElement>,
@@ -327,18 +386,6 @@ function PostComposer({
     )
   }
 
-  function handleDocumentSelected(
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) {
-    const file =
-      event.target.files?.[0]
-
-    if (file) {
-      setDocumentAttached(true)
-    }
-
-    event.target.value = ''
-  }
 
   function selectOccasion(
     value: Occasion,
@@ -413,68 +460,76 @@ function PostComposer({
     )
   }
 
-  function handleSubmit() {
-    const cleanContent =
-      content.trim()
+async function handleSubmit() {
+  if (isSubmitting) return
 
-    const validPollOptions =
-      pollOptions
-        .map((option) => option.trim())
-        .filter(Boolean)
+  const cleanContent = content.trim()
 
-    if (
-      !cleanContent &&
-      validPollOptions.length < 2 &&
-      attachments.length === 0 &&
-      !documentAttached
-    ) {
-      return
-    }
+  const validPollOptions = pollOptions
+    .map((option) => option.trim())
+    .filter(Boolean)
 
-    let finalContent = cleanContent
+const hasValidPoll =
+  pollQuestion.trim().length > 0 &&
+  validPollOptions.length >= 2
 
-    if (
-      pollQuestion.trim() &&
-      validPollOptions.length >= 2
-    ) {
-      finalContent +=
-        `${finalContent ? '\n\n' : ''}` +
-        `Poll: ${pollQuestion.trim()}` +
-        `\n${validPollOptions
-          .map(
-            (option, index) =>
-              `${index + 1}. ${option}`,
-          )
-          .join('\n')}`
-    }
+if (
+  !cleanContent &&
+  !hasValidPoll &&
+  attachments.length === 0 &&
+  !documentFile
+) {
+  return
+}
 
-    if (occasion) {
-      finalContent +=
-        `${finalContent ? '\n\n' : ''}` +
-        `Occasion: ${occasion}`
-    }
+  let finalContent = cleanContent
 
-    if (attachments.length > 0) {
-      finalContent +=
-        `${finalContent ? '\n\n' : ''}` +
-        `Attachments: ${attachments
-          .map((file) => file.name)
-          .join(', ')}`
-    }
-
-    if (documentAttached) {
-      finalContent +=
-        `${finalContent ? '\n\n' : ''}` +
-        'Document attached.'
-    }
-
-    onSubmit(
-      finalContent,
-      postType,
-    )
-
-    closeComposer()
+  if (
+    pollQuestion.trim() &&
+    validPollOptions.length >= 2
+  ) {
+    finalContent +=
+      `${finalContent ? '\n\n' : ''}` +
+      `Poll: ${pollQuestion.trim()}` +
+      `\n${validPollOptions
+        .map(
+          (option, index) =>
+            `${index + 1}. ${option}`,
+        )
+        .join('\n')}`
   }
+
+  if (occasion) {
+    finalContent +=
+      `${finalContent ? '\n\n' : ''}` +
+      `Occasion: ${occasion}`
+  }
+
+  if (attachments.length > 0) {
+    finalContent +=
+      `${finalContent ? '\n\n' : ''}` +
+      `Attachments: ${attachments
+        .map((file) => file.name)
+        .join(', ')}`
+  }
+
+
+  setIsSubmitting(true)
+  setSubmitError('')
+
+  try {
+    await onSubmit(finalContent, postType, attachments, documentFile)
+    closeComposer()
+  } catch (error) {
+    setSubmitError(
+      error instanceof Error
+        ? error.message
+        : 'Unable to publish your post. Please try again.',
+    )
+  } finally {
+    setIsSubmitting(false)
+  }
+}
 
   useEffect(() => {
     if (!isOpen) {
@@ -542,10 +597,6 @@ function PostComposer({
 
   return (
     <>
-      {/* =========================================================
-          COLLAPSED COMPOSER
-          Clicking the large input opens the full composer.
-         ========================================================= */}
 
       <section className="pl-composer">
         <div className="pl-composer-top">
@@ -598,10 +649,6 @@ function PostComposer({
           </button>
         </div>
       </section>
-
-      {/* =========================================================
-          FULL POST MODAL
-         ========================================================= */}
 
       {isOpen && (
         <div
@@ -658,7 +705,6 @@ function PostComposer({
               </button>
             </header>
 
-            {/* AUDIENCE + COMMENT SETTINGS */}
             <div className="pl-post-audience-row">
               <div className="pl-popover-anchor">
                 <button
@@ -884,8 +930,22 @@ function PostComposer({
               )}
             </div>
 
-            {/* EDITOR */}
             <div className="pl-post-editor">
+              {submitError && (
+                <div
+                  role="alert"
+                    style={{
+                      padding: '12px 14px',
+                      marginBottom: '12px',
+                      borderRadius: '8px',
+                      background: '#fff1f0',
+                      color: '#b42318',
+                      fontSize: '13px',
+                    }}
+                >
+                  {submitError}
+                </div>
+              )}
               <textarea
                 ref={textareaRef}
                 value={content}
@@ -909,7 +969,6 @@ function PostComposer({
                 aria-label="Post content"
               />
 
-              {/* OCCASION CARD */}
               {occasion && (
                 <div className="pl-selected-occasion">
                   <div className="pl-selected-occasion-icon">
@@ -933,7 +992,6 @@ function PostComposer({
                 </div>
               )}
 
-              {/* ATTACHMENT CHIPS */}
               {attachments.length >
                 0 && (
                 <div className="pl-attachments">
@@ -970,17 +1028,18 @@ function PostComposer({
                 </div>
               )}
 
-              {documentAttached && (
+              {documentFile && (
                 <div className="pl-document-chip">
                   <FileText size={16} />
                   <span>
-                    Document attached
+                    {documentFile.name} (
+                    {(documentFile.size / (1024 * 1024)).toFixed(2)} MB)
                   </span>
                   <button
                     type="button"
                     onClick={() =>
-                      setDocumentAttached(
-                        false,
+                      setDocumentFile(
+                        null
                       )
                     }
                     aria-label="Remove document"
@@ -990,7 +1049,6 @@ function PostComposer({
                 </div>
               )}
 
-              {/* POLL BUILDER */}
               {pollOpen && (
                 <div className="pl-poll-builder">
                   <div className="pl-poll-header">
@@ -1074,8 +1132,16 @@ function PostComposer({
                     className="pl-add-poll-option"
                     onClick={addPollOption}
                     disabled={
-                      pollOptions.length >=
-                      4
+                      isSubmitting ||
+                      (
+                        !content.trim() &&
+                        attachments.length === 0 &&
+                        !documentFile &&
+                        !(
+                        pollQuestion.trim() &&
+                        pollOptions.filter((option) => option.trim()).length >= 2
+                        )
+                      )
                     }
                   >
                     <Plus size={15} />
@@ -1085,7 +1151,6 @@ function PostComposer({
               )}
             </div>
 
-            {/* TOOLBAR */}
             <div className="pl-post-tools">
               <div className="pl-post-tools-left">
                 <button
@@ -1134,9 +1199,7 @@ function PostComposer({
                   type="button"
                   className="pl-icon-tool"
                   aria-label="Add image or video"
-                  onClick={() =>
-                    imageInputRef.current?.click()
-                  }
+                  onClick={() => documentInputRef.current?.click()}
                 >
                   <ImageIcon size={22} />
                 </button>
@@ -1331,13 +1394,10 @@ function PostComposer({
                 type="file"
                 className="pl-hidden-input"
                 accept=".pdf,.doc,.docx,.ppt,.pptx,.txt"
-                onChange={
-                  handleDocumentSelected
-                }
+                onChange={handleDocumentSelected}
               />
             </div>
 
-            {/* FOOTER */}
             <footer className="pl-post-modal-footer">
               <div className="pl-character-count">
                 {content.length}/{maxLength}
@@ -1357,20 +1417,22 @@ function PostComposer({
                   type="button"
                   className="pl-publish-button"
                   disabled={
-                    !content.trim() &&
-                    attachments.length === 0 &&
-                    !documentAttached
+                    isSubmitting ||
+                    (
+                      !content.trim() &&
+                      attachments.length === 0 &&
+                      !documentFile
+                    )
                   }
                   onClick={
                     handleSubmit
                   }
                 >
-                  Post
+                  {isSubmitting ? 'Publishing...' : 'Post'}
                 </button>
               </div>
             </footer>
 
-            {/* OCCASION SELECTION */}
             {occasionOpen && (
               <div
                 className="pl-secondary-modal-layer"
@@ -1470,9 +1532,6 @@ function PostComposer({
   )
 }
 
-/* =============================================================
-   AUDIENCE CHOICE
-   ============================================================= */
 
 function AudienceChoice({
   icon,
@@ -1530,9 +1589,6 @@ function AudienceChoice({
   )
 }
 
-/* =============================================================
-   COMMENT CHOICE
-   ============================================================= */
 
 function CommentChoice({
   icon,
@@ -1572,9 +1628,6 @@ function CommentChoice({
   )
 }
 
-/* =============================================================
-   EMOJI PICKER
-   ============================================================= */
 
 function EmojiPicker({
   onSelect,
@@ -1681,9 +1734,6 @@ function EmojiPicker({
   )
 }
 
-/* =============================================================
-   CLOCK ICON
-   ============================================================= */
 
 function ClockIcon() {
   return (

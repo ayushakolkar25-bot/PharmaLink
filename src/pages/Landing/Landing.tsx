@@ -1248,7 +1248,7 @@ function Landing() {
                   Resources
                 </h3>
                 <div className="mt-1 flex flex-col items-start gap-0.5 text-[17px] leading-6 text-[#c2cdd5]">
-                  <Link to="/help" className="hover:text-white">Help Center</Link>
+                  <Link to="/help-center" className="hover:text-white">Help Center</Link>
                   <Link to="/contact" className="hover:text-white">Contact Us</Link>
                   <Link to="/accessibility" className="hover:text-white">Accessibility</Link>
                   <Link to="/community-guidelines" className="hover:text-white">Community Guidelines</Link>
@@ -1264,7 +1264,7 @@ function Landing() {
                   <Link to="/user-agreement" className="hover:text-white">
                     User Agreement
                   </Link>
-                  <Link to="/privacy" className="hover:text-white">
+                  <Link to="/privacy-policy" className="hover:text-white">
                     Privacy Policy
                     </Link>
                   <Link to="/cookie-policy" className="hover:text-white">

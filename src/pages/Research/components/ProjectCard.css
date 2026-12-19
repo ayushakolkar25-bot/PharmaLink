@@ -1,0 +1,321 @@
+
+/* =========================================
+   PHARMALINK - RESEARCH PROJECT CARD
+========================================= */
+
+.research-project-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 21px;
+  background: #ffffff;
+  border: 1px solid #e5ece7;
+  border-radius: 13px;
+  box-shadow: 0 2px 9px rgba(22, 57, 39, 0.025);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.research-project-card:hover {
+  border-color: #c6ddd0;
+  box-shadow: 0 6px 18px rgba(22, 57, 39, 0.06);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.research-project-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.research-project-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #eaf4ee;
+  border-radius: 5px;
+  color: #176747;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.research-project-category svg {
+  flex-shrink: 0;
+}
+
+.research-project-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  background: #f7faf8;
+  border: 1px solid #e8efea;
+  border-radius: 8px;
+  color: #829087;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.research-project-save:hover,
+.research-project-save.saved {
+  background: #eaf4ee;
+  border-color: #cfe3d6;
+  color: #006241;
+}
+
+/* =========================================
+   TITLE AND DESCRIPTION
+========================================= */
+
+.research-project-title {
+  margin: 15px 0 8px;
+  color: #234735;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+}
+
+.research-project-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #78847c;
+  font-size: 12.5px;
+  line-height: 1.75;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* =========================================
+   PROJECT TAGS
+========================================= */
+
+.research-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.research-project-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  background: #f5f8f6;
+  border: 1px solid #e9efeb;
+  border-radius: 5px;
+  color: #68776d;
+  font-size: 10px;
+  font-weight: 550;
+}
+
+/* =========================================
+   PROJECT INFORMATION
+========================================= */
+
+.research-project-information {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 0;
+  margin-top: 15px;
+  border-top: 1px solid #eff2ef;
+  border-bottom: 1px solid #eff2ef;
+}
+
+.research-project-information > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.research-project-information svg {
+  flex-shrink: 0;
+  color: #7a9b87;
+}
+
+.research-project-information span {
+  overflow: hidden;
+  color: #758279;
+  font-size: 11px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PROJECT CARD FOOTER
+========================================= */
+
+.research-project-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 0;
+}
+
+.research-project-lead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.research-project-lead-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  background: #e7f2eb;
+  border-radius: 50%;
+  color: #176747;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.research-project-lead > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.research-project-lead-label {
+  color: #98a29b;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.research-project-lead strong {
+  overflow: hidden;
+  color: #405348;
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PROJECT STATUS
+========================================= */
+
+.research-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: #287a53;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.research-project-status > span {
+  width: 7px;
+  height: 7px;
+  background: #2b9b63;
+  border-radius: 50%;
+}
+
+.research-project-status.ongoing {
+  color: #a47728;
+}
+
+.research-project-status.ongoing > span {
+  background: #d5a13d;
+}
+
+.research-project-status.completed {
+  color: #77847b;
+}
+
+.research-project-status.completed > span {
+  background: #9aa59d;
+}
+
+/* =========================================
+   VIEW PROJECT BUTTON
+========================================= */
+
+.research-project-view-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 39px;
+  padding: 0 14px;
+  background: #006241;
+  border: 1px solid #006241;
+  border-radius: 7px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.research-project-view-button:hover {
+  background: #004e34;
+  border-color: #004e34;
+}
+
+.research-project-view-button svg {
+  transition: transform 0.2s ease;
+}
+
+.research-project-view-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+  .research-project-card {
+    padding: 16px;
+  }
+
+  .research-project-title {
+    font-size: 15px;
+  }
+
+  .research-project-description {
+    font-size: 12px;
+  }
+
+  .research-project-card-footer {
+    align-items: flex-start;
+  }
+
+  .research-project-status {
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .research-project-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

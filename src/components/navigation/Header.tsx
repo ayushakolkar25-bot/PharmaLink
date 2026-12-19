@@ -37,6 +37,9 @@ import type { ReactNode } from 'react'
 import { useAuthStore } from '../../stores/authStore'
 import './Header.css'
 
+import { supabase } from '../../lib/supabase'
+import { getUnreadNotificationCount } from '../../pages/Notifications/Services/notificationService'
+
 function Header() {
   const location = useLocation()
   const navigate = useNavigate()
@@ -45,6 +48,8 @@ function Header() {
     currentUser,
     logout,
   } = useAuthStore()
+
+  const [notificationCount, setNotificationCount] = useState(0)
 
   const [mobileMenuOpen, setMobileMenuOpen] =
     useState(false)
@@ -79,6 +84,71 @@ function Header() {
   const closeBusinessMenu = () => {
     setBusinessMenuOpen(false)
   }
+
+  // ==========================================
+// NOTIFICATION COUNT - SUPABASE REALTIME
+// ==========================================
+
+useEffect(() => {
+  let channel: ReturnType<typeof supabase.channel> | null = null
+  let isMounted = true
+
+  const initializeNotificationCount = async () => {
+    const {
+      data: { user },
+      error
+    } = await supabase.auth.getUser()
+
+    if (error || !user || !isMounted) {
+      setNotificationCount(0)
+      return
+    }
+
+    const fetchUnreadCount = async () => {
+      try {
+        const count = await getUnreadNotificationCount()
+
+        if (isMounted) {
+          setNotificationCount(count)
+        }
+      } catch (error) {
+        console.error('Unable to fetch notification count:', error)
+
+        if (isMounted) {
+          setNotificationCount(0)
+        }
+      }
+    }
+
+    await fetchUnreadCount()
+
+    channel = supabase
+      .channel(`header-notifications-${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'notifications',
+          filter: `recipient_id=eq.${user.id}`
+        },
+        () => {
+          void fetchUnreadCount()
+        }
+      )
+      .subscribe()
+  }
+
+  void initializeNotificationCount()
+
+  return () => {
+    isMounted = false
+
+    if (channel) {
+      void supabase.removeChannel(channel)
+    }
+  }
+}, [location.pathname])
 
   useEffect(() => {
     function handleOutsideClick(
@@ -286,7 +356,7 @@ function Header() {
               to="/notifications"
               label="Notifications"
               active={isActive('/notifications')}
-              notificationCount={3}
+              notificationCount={notificationCount}
             >
               <Bell size={23} />
             </HeaderNavItem>
@@ -754,7 +824,7 @@ function Header() {
               to="/notifications"
               label="Notifications"
               active={isActive('/notifications')}
-              notificationCount={0}
+              notificationCount={notificationCount}
               onClick={closeMobileMenu}
             >
               <Bell size={22} />
@@ -828,10 +898,9 @@ function HeaderNavItem({
       <span className="pharmalink-header-nav-icon">
         {children}
 
-        {notificationCount !==
-          undefined && (
+        {notificationCount !== undefined && notificationCount > 0 && (
           <span className="pharmalink-header-notification">
-            {notificationCount}
+            {notificationCount > 99 ? '99+' : notificationCount}
           </span>
         )}
       </span>

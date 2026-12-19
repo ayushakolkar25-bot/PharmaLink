@@ -13,23 +13,28 @@ import ProfileHeader from '../../components/profile/ProfileHeader'
 import ResearchSection from '../../components/profile/ResearchSection'
 import SkillsSection from '../../components/profile/SkillsSection'
 
-import { users } from '../../data/users'
-import { posts } from '../../data/posts'
+import type { User } from '../../data/users'
+import { useAuthStore } from '../../stores/authStore'
 
 import './Profile.css'
 
+
 function Profile() {
-  const currentUser =
-    users.find((user) => user.id === 'user-001') ??
-    users[0]
+  const { currentUser, isLoading } = useAuthStore()
 
-  const userPosts = posts.filter(
-    (post) => post.authorId === currentUser.id,
-  )
+  if (isLoading) {
+    return <div>Loading profile...</div>
+  }
 
-  const suggestedPeople = users
-    .filter((user) => user.id !== currentUser.id)
-    .slice(0, 5)
+  if (!currentUser) {
+    return <div>Please sign in to view your profile.</div>
+  }
+
+  // Posts will be connected to Supabase in the next stage.
+  const userPosts: { id: string; content: string }[] = []
+
+  // Suggested people will be loaded from Supabase later.
+  const suggestedPeople: User[] = []
 
   return (
     <div className="linkedin-profile-page">

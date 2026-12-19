@@ -13,26 +13,38 @@ import {
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { useAuthStore } from '../../stores/authStore'
+
 
 function Login() {
   const navigate = useNavigate()
+  const { login } = useAuthStore()
 
   const [showPassword, setShowPassword] = useState(false)
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    /*
-      Temporary authentication flow.
+    setLoading(true)
+    setErrorMessage('')
 
-      Backend authentication will be connected later.
-      For now we simply move the user into onboarding.
-    */
+    try {
+      await login(email.trim(), password)
+      navigate('/feed', { replace: true })
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Unable to sign in. Please try again.'
 
-    navigate('/onboarding')
+      setErrorMessage(message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -743,6 +755,24 @@ function Login() {
                   </p>
                 </div>
 
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    style={{
+                      marginBottom: '16px',
+                      padding: '12px 14px',
+                      color: '#b42318',
+                      background: '#fef3f2',
+                      border: '1px solid #fecdca',
+                      borderRadius: '8px',
+                      fontSize: '12px',
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {errorMessage}
+                  </div>
+                )}
+
                 <form
                   className="auth-form"
                   onSubmit={handleSubmit}
@@ -826,9 +856,14 @@ function Login() {
                   <button
                     type="submit"
                     className="auth-submit"
+                    disabled={loading}
+                    style={{
+                      opacity: loading ? 0.7 : 1,
+                      cursor: loading ? 'not-allowed' : 'pointer',
+                    }}
                   >
-                    Sign in
-                    <ArrowRight size={17} />
+                    {loading ? 'Signing in...' : 'Sign in'}
+                    {!loading && <ArrowRight size={17} />}
                   </button>
                 </form>
 
